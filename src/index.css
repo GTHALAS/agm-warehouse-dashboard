@@ -58,6 +58,12 @@ html,
 body,
 #root {
   min-height: 100%;
+  max-width: 100%;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
@@ -168,6 +174,11 @@ select {
   background:
     radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 58%),
     var(--bg-soft);
+  touch-action: none;
+}
+
+.globe-stage svg {
+  touch-action: none;
 }
 
 .vessel-pulse {

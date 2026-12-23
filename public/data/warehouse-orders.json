@@ -40,12 +40,12 @@
     {
       "name": "GANT NEREA",
       "imo": "9763693",
-      "route": "Aveiro (ETA 26/12) → Vigo (~28–30/12) → Liverpool (~04–08/01) → Antwerp (~16–21/01)"
+      "route": "Aveiro (ETA 26/12 19:00 LT) → Vigo (30/12) → Liverpool (03/01) → Antwerp (12/01)"
     },
     {
       "name": "GANT YRIA",
       "imo": "9723954",
-      "route": "Sailed Yangpu 21/12 → Bintulu, Malaysia (ETA 25/12 04:00 LT)"
+      "route": "Sailed Yangpu 21/12 → Bintulu, Malaysia (ETA 25/12 07:00 LT)"
     },
     {
       "name": "GANT FLAIR",
@@ -589,7 +589,7 @@
       "dg": "No",
       "status": "Dispatched",
       "received_date": "",
-      "target_port": "Aveiro (ETA 26/12)",
+      "target_port": "Aveiro (ETA 26/12 19:00 LT)",
       "source_mail": "#6214147 (22/12 14:57)",
       "crosscheck_flag": "Awaiting delivery to agent",
       "notes": "NAVTOR dispatched DHL Express waybill 9483828480 on 22/12 to ICC Navegacao Aveiro; agent arranges customs broker (#6214147)."

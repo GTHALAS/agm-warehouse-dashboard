@@ -30,6 +30,34 @@ export function formatWeightDisplay(value: number): string {
   })
 }
 
+const MONTHS: Record<string, string> = {
+  jan: '01',
+  feb: '02',
+  mar: '03',
+  apr: '04',
+  may: '05',
+  jun: '06',
+  jul: '07',
+  aug: '08',
+  sep: '09',
+  oct: '10',
+  nov: '11',
+  dec: '12',
+}
+
+export function formatFleetEta(eta: string, withTime = false): string {
+  const match = eta.trim().match(/^(\d{1,2})\s+([A-Za-z]{3})(?:\s+\d{4})?(?:\s+(\d{1,2}:\d{2}))?(?:\s+(LT|UTC))?/)
+  if (!match) return eta
+  const day = match[1].padStart(2, '0')
+  const month = MONTHS[match[2].toLowerCase()]
+  if (!month) return eta
+  const date = `${day}/${month}`
+  if (withTime && match[3]) {
+    return `${date} ${match[3]}${match[4] ? ` ${match[4]}` : ''}`
+  }
+  return date
+}
+
 export function poSummary(order: {
   po_ref: string
   vessel: string

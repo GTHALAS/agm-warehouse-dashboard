@@ -41,18 +41,18 @@ export function OrderDrawer({ order, onClose }: OrderDrawerProps) {
       />
       <aside className="drawer-enter relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-[var(--line)] bg-[var(--bg-elev)] shadow-2xl">
         <div className="gold-rule" />
-        <div className="flex items-start justify-between gap-4 p-5">
-          <div>
+        <div className="flex items-start justify-between gap-4 p-4 md:p-5">
+          <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold)]">
               Order detail
             </p>
-            <h2 className="mt-1 text-2xl font-semibold">{order.po_ref}</h2>
+            <h2 className="mt-1 break-words text-xl font-semibold md:text-2xl">{order.po_ref}</h2>
             <p className="mt-1 text-sm text-[var(--muted)]">{order.supplier}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-[var(--line)] p-2 hover:border-[var(--gold)]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--line)] hover:border-[var(--gold)]"
             aria-label="Close"
           >
             <X size={16} />
