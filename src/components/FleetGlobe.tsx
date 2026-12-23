@@ -30,6 +30,22 @@ const VESSEL_COLORS: Record<string, string> = {
   'GANT YRIA': '#d4af37',
 }
 
+const PORT_LABEL_OFFSET: Record<string, { dx: number; dy: number; anchor: 'start' | 'end' }> = {
+  Aveiro: { dx: -8, dy: 12, anchor: 'end' },
+  Vigo: { dx: -8, dy: -8, anchor: 'end' },
+  Liverpool: { dx: -8, dy: -4, anchor: 'end' },
+  Antwerp: { dx: 8, dy: 12, anchor: 'start' },
+  Bintulu: { dx: 10, dy: 14, anchor: 'start' },
+}
+
+const HUB_LABEL_OFFSET: Record<string, { dx: number; dy: number; anchor: 'start' | 'end' }> = {
+  Rotterdam: { dx: 8, dy: -8, anchor: 'start' },
+  Shanghai: { dx: 8, dy: 12, anchor: 'start' },
+  Osaka: { dx: 8, dy: -8, anchor: 'start' },
+  Singapore: { dx: -8, dy: 12, anchor: 'end' },
+  Busan: { dx: -8, dy: -8, anchor: 'end' },
+}
+
 interface FleetGlobeProps {
   vessels: FleetVessel[]
   fleetFromFallback: boolean
@@ -92,7 +108,7 @@ export function FleetGlobe({
     if (!node) return
     const update = () => {
       const width = Math.max(280, Math.floor(node.clientWidth))
-      const height = Math.max(280, Math.floor(Math.min(460, width * 0.78)))
+      const height = Math.max(320, Math.floor(Math.min(540, width * 0.92)))
       setSize({ width, height })
     }
     update()
@@ -107,7 +123,7 @@ export function FleetGlobe({
     }
   }, [])
 
-  const radius = Math.min(size.width, size.height) * 0.39
+  const radius = Math.min(size.width, size.height) * 0.43
   const projection = useMemo(
     () =>
       geoOrthographic()
@@ -310,9 +326,9 @@ export function FleetGlobe({
                     d={path(greatCircleLine(from, to)) ?? undefined}
                     fill="none"
                     stroke={vesselColor(vessel.name)}
-                    strokeWidth={dimmed ? 1.1 : 1.8}
-                    strokeDasharray="5 5"
-                    opacity={dimmed ? 0.28 : 0.9}
+                    strokeWidth={dimmed ? 1.2 : 2.4}
+                    strokeDasharray="6 5"
+                    opacity={dimmed ? 0.22 : 1}
                   />
                 )
               })
@@ -331,21 +347,24 @@ export function FleetGlobe({
             ? GLOBE_HUBS.map((hub) => {
                 const projected = projection([hub.lng, hub.lat])
                 if (!projected) return null
-                const flip = projected[0] > size.width * 0.68
+                const offset = HUB_LABEL_OFFSET[hub.name] ?? { dx: 8, dy: 3, anchor: 'start' as const }
+                const showLabel = focusedVessel === null
                 return (
                   <g key={hub.name} transform={`translate(${projected[0]} ${projected[1]})`}>
                     <rect x={-3.5} y={-3.5} width={7} height={7} rx={1.2} fill="var(--gold)" opacity={0.92} />
-                    <text
-                      x={flip ? -7 : 7}
-                      y={hub.name === 'Osaka' ? 12 : hub.name === 'Busan' ? -6 : 3}
-                      textAnchor={flip ? 'end' : 'start'}
-                      fill="var(--text)"
-                      fontSize={10}
-                      fontWeight={600}
-                      style={{ paintOrder: 'stroke', stroke: 'var(--bg-elev)', strokeWidth: 3 }}
-                    >
-                      {hub.name}
-                    </text>
+                    {showLabel ? (
+                      <text
+                        x={offset.dx}
+                        y={offset.dy}
+                        textAnchor={offset.anchor}
+                        fill="var(--text)"
+                        fontSize={10}
+                        fontWeight={600}
+                        style={{ paintOrder: 'stroke', stroke: 'var(--bg-elev)', strokeWidth: 3 }}
+                      >
+                        {hub.name}
+                      </text>
+                    ) : null}
                   </g>
                 )
               })
@@ -357,24 +376,26 @@ export function FleetGlobe({
               if (!projected) return null
               const dimmed = focusedVessel !== null && focusedVessel.name !== vessel.name
               const showLabel = focusedVessel?.name === vessel.name
-              const flip = projected[0] > size.width * 0.7
+              const shortName = port.name.split(',')[0]
+              const offset = PORT_LABEL_OFFSET[shortName] ?? { dx: 8, dy: -6, anchor: 'start' as const }
               return (
                 <g
                   key={`${vessel.name}-${port.name}`}
                   transform={`translate(${projected[0]} ${projected[1]})`}
-                  opacity={dimmed ? 0.35 : 1}
+                  opacity={dimmed ? 0.28 : 1}
                 >
-                  <circle r={3.2} fill="var(--bg-elev)" stroke={vesselColor(vessel.name)} strokeWidth={1.4} />
+                  <circle r={3.4} fill="var(--bg-elev)" stroke={vesselColor(vessel.name)} strokeWidth={1.6} />
                   {showLabel ? (
                     <text
-                      x={flip ? -6 : 6}
-                      y={-6}
-                      textAnchor={flip ? 'end' : 'start'}
-                      fill="var(--muted)"
-                      fontSize={9}
+                      x={offset.dx}
+                      y={offset.dy}
+                      textAnchor={offset.anchor}
+                      fill="var(--text)"
+                      fontSize={10}
+                      fontWeight={600}
                       style={{ paintOrder: 'stroke', stroke: 'var(--bg-elev)', strokeWidth: 3 }}
                     >
-                      {port.name.split(',')[0]}
+                      {shortName}
                     </text>
                   ) : null}
                 </g>
@@ -392,12 +413,13 @@ export function FleetGlobe({
               : vessel.courseDeg - 90
             const dimmed = focusedVessel !== null && focusedVessel.name !== vessel.name
             const color = vesselColor(vessel.name)
-            const flip = projected[0] > size.width * 0.68
+            const flip = projected[0] > size.width * 0.62
+            const showName = !dimmed
             return (
               <g
                 key={vessel.name}
                 transform={`translate(${projected[0]} ${projected[1]})`}
-                opacity={dimmed ? 0.4 : 1}
+                opacity={dimmed ? 0.35 : 1}
               >
                 <circle className="vessel-pulse" r={11} fill={color} opacity={0.28} />
                 <circle r={5.2} fill={color} stroke="#fff" strokeWidth={1.3} />
@@ -408,17 +430,19 @@ export function FleetGlobe({
                   strokeWidth={0.6}
                   transform={`rotate(${angle + 90})`}
                 />
-                <text
-                  x={flip ? -10 : 10}
-                  y={14}
-                  textAnchor={flip ? 'end' : 'start'}
-                  fill="var(--text)"
-                  fontSize={11}
-                  fontWeight={700}
-                  style={{ paintOrder: 'stroke', stroke: 'var(--bg-elev)', strokeWidth: 3.2 }}
-                >
-                  {vessel.name}
-                </text>
+                {showName ? (
+                  <text
+                    x={flip ? -10 : 10}
+                    y={vessel.name === 'GANT YRIA' ? -12 : 16}
+                    textAnchor={flip ? 'end' : 'start'}
+                    fill="var(--text)"
+                    fontSize={11}
+                    fontWeight={700}
+                    style={{ paintOrder: 'stroke', stroke: 'var(--bg-elev)', strokeWidth: 3.2 }}
+                  >
+                    {vessel.name}
+                  </text>
+                ) : null}
               </g>
             )
           })}
