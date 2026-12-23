@@ -1,7 +1,7 @@
 export type LonLat = [number, number]
 export type GlobeRotation = [number, number, number]
 
-export const OVERVIEW_ROTATION: GlobeRotation = [-47, -18, 0]
+export const OVERVIEW_ROTATION: GlobeRotation = [-58, -16, 0]
 
 export function rotationForPoint(lng: number, lat: number): GlobeRotation {
   return [-lng, -lat, 0]

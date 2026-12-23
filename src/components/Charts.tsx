@@ -42,7 +42,7 @@ export function Charts({
   const statusData = [...statusMap.entries()].map(([status, count]) => ({ status, count }))
 
   return (
-    <section className="grid gap-4 xl:grid-cols-[1.45fr_1fr]">
+    <section className="grid items-start gap-4 xl:grid-cols-[1.45fr_1fr]">
       <FleetGlobe
         vessels={fleet}
         fleetFromFallback={fleetFromFallback}

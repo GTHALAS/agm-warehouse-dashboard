@@ -76,7 +76,7 @@ export function HubChartModal({
         </div>
         <div className="h-[min(62vh,520px)] px-3 pb-5 md:px-5">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={hubData} layout="vertical" margin={{ left: 8, right: 18, top: 8 }}>
+            <BarChart data={hubData} layout="vertical" margin={{ left: 18, right: 18, top: 8 }}>
               <CartesianGrid stroke="var(--line)" horizontal={false} />
               <XAxis
                 xAxisId="weight"
@@ -95,7 +95,7 @@ export function HubChartModal({
               <YAxis
                 type="category"
                 dataKey="hub"
-                width={118}
+                width={132}
                 stroke="var(--muted)"
                 tick={{ fill: 'var(--muted)', fontSize: 12 }}
               />

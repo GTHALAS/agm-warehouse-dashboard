@@ -107,7 +107,7 @@ export function FleetGlobe({
     }
   }, [])
 
-  const radius = Math.min(size.width, size.height) * 0.42
+  const radius = Math.min(size.width, size.height) * 0.39
   const projection = useMemo(
     () =>
       geoOrthographic()
@@ -189,10 +189,10 @@ export function FleetGlobe({
         <div>
           <h2 className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--gold)]">
             <Globe2 size={16} />
-            Fleet Globe
+            Fleet Globe · Υδρόγειος Σφαίρα
           </h2>
           <p className="mt-1 text-xs text-[var(--muted)]">
-            Drag to spin · click a vessel to centre the Υδρόγειος Σφαίρα
+            Drag to spin · click a vessel to centre the globe
             {fleetFromFallback ? ' · using onboard fallback positions' : ''}
           </p>
         </div>
@@ -317,93 +317,6 @@ export function FleetGlobe({
                 )
               })
             })}
-
-            {showHubs
-              ? GLOBE_HUBS.map((hub) => {
-                  const projected = projection([hub.lng, hub.lat])
-                  if (!projected) return null
-                  return (
-                    <g key={hub.name} transform={`translate(${projected[0]} ${projected[1]})`}>
-                      <rect x={-3.5} y={-3.5} width={7} height={7} rx={1.2} fill="var(--gold)" opacity={0.92} />
-                      <text
-                        x={7}
-                        y={3}
-                        fill="var(--text)"
-                        fontSize={10}
-                        fontWeight={600}
-                        style={{ paintOrder: 'stroke', stroke: 'var(--bg-elev)', strokeWidth: 3 }}
-                      >
-                        {hub.name}
-                      </text>
-                    </g>
-                  )
-                })
-              : null}
-
-            {vessels.flatMap((vessel) =>
-              vessel.upcomingPorts.map((port) => {
-                const projected = projection([port.lng, port.lat])
-                if (!projected) return null
-                const dimmed = focusedVessel !== null && focusedVessel.name !== vessel.name
-                return (
-                  <g
-                    key={`${vessel.name}-${port.name}`}
-                    transform={`translate(${projected[0]} ${projected[1]})`}
-                    opacity={dimmed ? 0.35 : 1}
-                  >
-                    <circle r={3.2} fill="var(--bg-elev)" stroke={vesselColor(vessel.name)} strokeWidth={1.4} />
-                    <text
-                      x={6}
-                      y={-6}
-                      fill="var(--muted)"
-                      fontSize={9}
-                      style={{ paintOrder: 'stroke', stroke: 'var(--bg-elev)', strokeWidth: 3 }}
-                    >
-                      {port.name.split(',')[0]}
-                    </text>
-                  </g>
-                )
-              }),
-            )}
-
-            {vessels.map((vessel) => {
-              const projected = projection([vessel.lng, vessel.lat])
-              if (!projected) return null
-              const ahead = destinationPoint(vessel.lng, vessel.lat, vessel.courseDeg, 3.2)
-              const aheadProjected = projection(ahead)
-              const angle = aheadProjected
-                ? (Math.atan2(aheadProjected[1] - projected[1], aheadProjected[0] - projected[0]) * 180) / Math.PI
-                : vessel.courseDeg - 90
-              const dimmed = focusedVessel !== null && focusedVessel.name !== vessel.name
-              const color = vesselColor(vessel.name)
-              return (
-                <g
-                  key={vessel.name}
-                  transform={`translate(${projected[0]} ${projected[1]})`}
-                  opacity={dimmed ? 0.4 : 1}
-                >
-                  <circle className="vessel-pulse" r={11} fill={color} opacity={0.28} />
-                  <circle r={5.2} fill={color} stroke="#fff" strokeWidth={1.3} />
-                  <polygon
-                    points="0,-13 4.2,-4 -4.2,-4"
-                    fill={color}
-                    stroke="#fff"
-                    strokeWidth={0.6}
-                    transform={`rotate(${angle + 90})`}
-                  />
-                  <text
-                    x={10}
-                    y={14}
-                    fill="var(--text)"
-                    fontSize={11}
-                    fontWeight={700}
-                    style={{ paintOrder: 'stroke', stroke: 'var(--bg-elev)', strokeWidth: 3.2 }}
-                  >
-                    {vessel.name}
-                  </text>
-                </g>
-              )
-            })}
           </g>
 
           <circle
@@ -413,11 +326,108 @@ export function FleetGlobe({
             fill={`url(#shade-${reactId})`}
             pointerEvents="none"
           />
+
+          {showHubs
+            ? GLOBE_HUBS.map((hub) => {
+                const projected = projection([hub.lng, hub.lat])
+                if (!projected) return null
+                const flip = projected[0] > size.width * 0.68
+                return (
+                  <g key={hub.name} transform={`translate(${projected[0]} ${projected[1]})`}>
+                    <rect x={-3.5} y={-3.5} width={7} height={7} rx={1.2} fill="var(--gold)" opacity={0.92} />
+                    <text
+                      x={flip ? -7 : 7}
+                      y={hub.name === 'Osaka' ? 12 : hub.name === 'Busan' ? -6 : 3}
+                      textAnchor={flip ? 'end' : 'start'}
+                      fill="var(--text)"
+                      fontSize={10}
+                      fontWeight={600}
+                      style={{ paintOrder: 'stroke', stroke: 'var(--bg-elev)', strokeWidth: 3 }}
+                    >
+                      {hub.name}
+                    </text>
+                  </g>
+                )
+              })
+            : null}
+
+          {vessels.flatMap((vessel) =>
+            vessel.upcomingPorts.map((port) => {
+              const projected = projection([port.lng, port.lat])
+              if (!projected) return null
+              const dimmed = focusedVessel !== null && focusedVessel.name !== vessel.name
+              const showLabel = focusedVessel?.name === vessel.name
+              const flip = projected[0] > size.width * 0.7
+              return (
+                <g
+                  key={`${vessel.name}-${port.name}`}
+                  transform={`translate(${projected[0]} ${projected[1]})`}
+                  opacity={dimmed ? 0.35 : 1}
+                >
+                  <circle r={3.2} fill="var(--bg-elev)" stroke={vesselColor(vessel.name)} strokeWidth={1.4} />
+                  {showLabel ? (
+                    <text
+                      x={flip ? -6 : 6}
+                      y={-6}
+                      textAnchor={flip ? 'end' : 'start'}
+                      fill="var(--muted)"
+                      fontSize={9}
+                      style={{ paintOrder: 'stroke', stroke: 'var(--bg-elev)', strokeWidth: 3 }}
+                    >
+                      {port.name.split(',')[0]}
+                    </text>
+                  ) : null}
+                </g>
+              )
+            }),
+          )}
+
+          {vessels.map((vessel) => {
+            const projected = projection([vessel.lng, vessel.lat])
+            if (!projected) return null
+            const ahead = destinationPoint(vessel.lng, vessel.lat, vessel.courseDeg, 3.2)
+            const aheadProjected = projection(ahead)
+            const angle = aheadProjected
+              ? (Math.atan2(aheadProjected[1] - projected[1], aheadProjected[0] - projected[0]) * 180) / Math.PI
+              : vessel.courseDeg - 90
+            const dimmed = focusedVessel !== null && focusedVessel.name !== vessel.name
+            const color = vesselColor(vessel.name)
+            const flip = projected[0] > size.width * 0.68
+            return (
+              <g
+                key={vessel.name}
+                transform={`translate(${projected[0]} ${projected[1]})`}
+                opacity={dimmed ? 0.4 : 1}
+              >
+                <circle className="vessel-pulse" r={11} fill={color} opacity={0.28} />
+                <circle r={5.2} fill={color} stroke="#fff" strokeWidth={1.3} />
+                <polygon
+                  points="0,-13 4.2,-4 -4.2,-4"
+                  fill={color}
+                  stroke="#fff"
+                  strokeWidth={0.6}
+                  transform={`rotate(${angle + 90})`}
+                />
+                <text
+                  x={flip ? -10 : 10}
+                  y={14}
+                  textAnchor={flip ? 'end' : 'start'}
+                  fill="var(--text)"
+                  fontSize={11}
+                  fontWeight={700}
+                  style={{ paintOrder: 'stroke', stroke: 'var(--bg-elev)', strokeWidth: 3.2 }}
+                >
+                  {vessel.name}
+                </text>
+              </g>
+            )
+          })}
+
           <path d={path(SPHERE) ?? undefined} fill="none" stroke="color-mix(in srgb, var(--gold) 35%, transparent)" />
         </svg>
       </div>
 
-      <div className="mt-3 grid gap-3 md:grid-cols-2">
+      <div className="mt-3 grid items-stretch gap-3 md:grid-cols-2">
         {vessels.map((vessel) => {
           const active = focus === vessel.name
           return (
@@ -425,7 +435,7 @@ export function FleetGlobe({
               key={vessel.name}
               type="button"
               onClick={() => focusVessel(vessel.name)}
-              className={`rounded-2xl border p-3 text-left transition hover:-translate-y-0.5 ${
+              className={`h-full rounded-2xl border p-3 text-left transition ${
                 active
                   ? 'border-[var(--gold)] bg-[color-mix(in_srgb,var(--gold)_10%,transparent)]'
                   : 'border-[var(--line)] bg-[var(--bg-soft)]'
@@ -471,17 +481,12 @@ export function FleetGlobe({
                 </div>
                 {vessel.weather ? (
                   <>
-                    <div>
+                    <div className="col-span-2">
                       <dt className="text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">Weather</dt>
                       <dd className="font-medium">
                         Wave {vessel.weather.waveHeightM.toFixed(1)} m · Wind {vessel.weather.windKn.toFixed(1)} kn{' '}
-                        {vessel.weather.windDir}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">Air / Sea</dt>
-                      <dd className="font-medium">
-                        {vessel.weather.airTempC.toFixed(1)}°C / {vessel.weather.seaTempC.toFixed(1)}°C
+                        {vessel.weather.windDir} · Air {vessel.weather.airTempC.toFixed(1)}°C · Sea{' '}
+                        {vessel.weather.seaTempC.toFixed(1)}°C
                       </dd>
                     </div>
                   </>
