@@ -21,8 +21,8 @@ const CSV_COLUMNS: Array<keyof WarehouseOrder> = [
   'notes',
 ]
 
-function escapeCsv(value: string | number): string {
-  const text = String(value)
+function escapeCsv(value: string | number | null): string {
+  const text = value === null ? '' : String(value)
   if (/[",\n]/.test(text)) {
     return `"${text.replaceAll('"', '""')}"`
   }

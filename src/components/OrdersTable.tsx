@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
-import { formatWeight } from '../lib/format'
+import { displayValue, formatWeight } from '../lib/format'
 import type { SortDir, SortKey, WarehouseOrder } from '../types'
 import { flagTone, isLiveStatus, statusTone } from './statusStyles'
 
@@ -80,7 +80,7 @@ export function OrdersTable({
                   <td className="px-3 py-3">{order.supplier}</td>
                   <td className="px-3 py-3">{order.description}</td>
                   <td className="px-3 py-3">{order.warehouse}</td>
-                  <td className="whitespace-nowrap px-3 py-3 text-right tabular-nums">{order.pcs}</td>
+                  <td className="whitespace-nowrap px-3 py-3 text-right tabular-nums">{displayValue(order.pcs)}</td>
                   <td className="whitespace-nowrap px-3 py-3 text-right tabular-nums">{formatWeight(order.weight_kg)}</td>
                   <td className="whitespace-nowrap px-3 py-3">
                     <span className={`inline-flex items-center gap-2 ${statusTone(order.status)}`}>
