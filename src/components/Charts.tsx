@@ -1,19 +1,12 @@
 import {
-  Bar,
-  BarChart,
-  CartesianGrid,
   Cell,
-  Legend,
   Pie,
   PieChart,
   ResponsiveContainer,
   Tooltip,
-  XAxis,
-  YAxis,
 } from 'recharts'
-import { HUBS, type HubName, type WarehouseOrder } from '../types'
-import { numericOrZero } from '../lib/format'
-import { hubForWarehouse } from '../lib/hubs'
+import { HUBS, type FleetVessel, type WarehouseOrder } from '../types'
+import { FleetGlobe } from './FleetGlobe'
 
 const STATUS_COLORS: Record<string, string> = {
   'In Warehouse': '#2dd4bf',
@@ -25,28 +18,23 @@ const STATUS_COLORS: Record<string, string> = {
 
 interface ChartsProps {
   orders: WarehouseOrder[]
+  fleet: FleetVessel[]
+  fleetFromFallback: boolean
   selectedHub: string | null
   selectedStatus: string
-  onHubClick: (hub: HubName) => void
   onStatusClick: (status: string) => void
+  onOpenHubChart: () => void
 }
 
 export function Charts({
   orders,
+  fleet,
+  fleetFromFallback,
   selectedHub,
   selectedStatus,
-  onHubClick,
   onStatusClick,
+  onOpenHubChart,
 }: ChartsProps) {
-  const hubData = HUBS.map((hub) => {
-    const hubOrders = orders.filter((order) => hubForWarehouse(order.warehouse) === hub)
-    return {
-      hub,
-      orders: hubOrders.length,
-      weight: Number(hubOrders.reduce((sum, order) => sum + numericOrZero(order.weight_kg), 0).toFixed(2)),
-    }
-  })
-
   const statusMap = new Map<string, number>()
   for (const order of orders) {
     statusMap.set(order.status, (statusMap.get(order.status) ?? 0) + 1)
@@ -54,95 +42,15 @@ export function Charts({
   const statusData = [...statusMap.entries()].map(([status, count]) => ({ status, count }))
 
   return (
-    <section className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
-      <article className="glass-card rise-in rounded-3xl p-4 md:p-5">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--gold)]">
-            Weight & Orders by Hub
-          </h2>
-          <span className="text-xs text-[var(--muted)]">Click a bar to filter the table</span>
-        </div>
-        <div className="h-[420px]">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={hubData} layout="vertical" margin={{ left: 8, right: 18, top: 8 }}>
-              <CartesianGrid stroke="var(--line)" horizontal={false} />
-              <XAxis
-                xAxisId="weight"
-                type="number"
-                stroke="var(--muted)"
-                tick={{ fill: 'var(--muted)', fontSize: 12 }}
-              />
-              <XAxis
-                xAxisId="orders"
-                type="number"
-                orientation="top"
-                allowDecimals={false}
-                stroke="var(--gold)"
-                tick={{ fill: 'var(--gold)', fontSize: 12 }}
-              />
-              <YAxis
-                type="category"
-                dataKey="hub"
-                width={118}
-                stroke="var(--muted)"
-                tick={{ fill: 'var(--muted)', fontSize: 12 }}
-              />
-              <Tooltip
-                cursor={{ fill: 'color-mix(in srgb, var(--gold) 10%, transparent)' }}
-                contentStyle={{
-                  background: 'var(--bg-elev)',
-                  border: '1px solid var(--line)',
-                  borderRadius: 12,
-                  color: 'var(--text)',
-                }}
-                formatter={(value, name) => [
-                  name === 'Weight (kg)' ? `${value} kg` : value,
-                  name,
-                ]}
-              />
-              <Legend />
-              <Bar
-                xAxisId="weight"
-                dataKey="weight"
-                name="Weight (kg)"
-                fill="#4aa3e0"
-                radius={[0, 8, 8, 0]}
-                onClick={(entry) => {
-                  const hub = (entry as { hub?: HubName }).hub
-                  if (hub) onHubClick(hub)
-                }}
-              >
-                {hubData.map((entry) => (
-                  <Cell
-                    key={`weight-${entry.hub}`}
-                    cursor="pointer"
-                    fill={selectedHub === entry.hub ? '#7dd3fc' : '#4aa3e0'}
-                  />
-                ))}
-              </Bar>
-              <Bar
-                xAxisId="orders"
-                dataKey="orders"
-                name="Orders"
-                fill="#d4af37"
-                radius={[0, 8, 8, 0]}
-                onClick={(entry) => {
-                  const hub = (entry as { hub?: HubName }).hub
-                  if (hub) onHubClick(hub)
-                }}
-              >
-                {hubData.map((entry) => (
-                  <Cell
-                    key={`orders-${entry.hub}`}
-                    cursor="pointer"
-                    fill={selectedHub === entry.hub ? '#e6c86a' : '#d4af37'}
-                  />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </article>
+    <section className="grid items-start gap-4 xl:grid-cols-[1.45fr_1fr]">
+      <FleetGlobe
+        vessels={fleet}
+        fleetFromFallback={fleetFromFallback}
+        hubCount={HUBS.length}
+        orderCount={orders.length}
+        selectedHub={selectedHub}
+        onOpenHubChart={onOpenHubChart}
+      />
 
       <article className="glass-card rise-in rounded-3xl p-4 md:p-5">
         <div className="mb-3 flex items-center justify-between gap-3">

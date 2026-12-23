@@ -6,19 +6,26 @@ Live site: [https://gthalas.github.io/agm-warehouse-dashboard/](https://gthalas.
 
 ## Data
 
-All orders load from a single JSON file:
+Orders load from:
 
 ```text
 public/data/warehouse-orders.json
 ```
 
-The app fetches it at runtime with:
+Verified fleet positions load from:
+
+```text
+public/data/vessels.json
+```
+
+The app fetches both at runtime with:
 
 ```ts
 `${import.meta.env.BASE_URL}data/warehouse-orders.json`
+`${import.meta.env.BASE_URL}data/vessels.json`
 ```
 
-Daily automated updates only need to replace that JSON file. Do not hard-code order rows in the UI.
+Daily automated updates only need to replace those JSON files. Do not hard-code order rows or vessel coordinates in the UI. If `vessels.json` is missing or invalid, the globe uses the bundled verified fallback positions.
 
 ## Local development
 
@@ -35,7 +42,7 @@ npm run build
 npm run preview
 ```
 
-Vite is configured with `base: '/agm-warehouse-dashboard/'` so assets and `data/warehouse-orders.json` resolve on GitHub Pages.
+Vite is configured with `base: '/agm-warehouse-dashboard/'` so assets, `data/warehouse-orders.json`, and `data/vessels.json` resolve on GitHub Pages. The fleet globe uses bundled `world-atlas` country geometry and needs no map API keys.
 
 ## GitHub Pages
 

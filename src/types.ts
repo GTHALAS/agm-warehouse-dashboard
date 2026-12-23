@@ -45,10 +45,55 @@ export interface WarehouseOrder {
   notes: string
 }
 
+export interface VesselWeather {
+  waveHeightM: number
+  windKn: number
+  windDir: string
+  airTempC: number
+  seaTempC: number
+}
+
+export interface UpcomingPort {
+  name: string
+  lat: number
+  lng: number
+  eta: string
+}
+
+export interface FleetVessel {
+  name: string
+  imo: string
+  callSign: string
+  voyage: string
+  mmsi: string
+  flag: string
+  lat: number
+  lng: number
+  positionLabel: string
+  reportedAt: string
+  source: string
+  courseDeg: number
+  speedKn: number
+  distToGoNm: number | null
+  status: string
+  nextPort: string
+  nextPortCoords: [number, number]
+  eta: string
+  weather: VesselWeather | null
+  upcomingPorts: UpcomingPort[]
+}
+
+export interface FleetFeed {
+  updatedAt: string
+  vessels: FleetVessel[]
+}
+
 export interface DashboardData {
   metadata: DashboardMetadata
   vessels: VesselItinerary[]
   orders: WarehouseOrder[]
+  fleet: FleetVessel[]
+  fleetFromFallback: boolean
 }
 
 export const CLOSED_STATUS = 'Closed / Cleanup K+N'
