@@ -3,6 +3,11 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  --globe-ocean-inner: #7eb7d8;
+  --globe-ocean-outer: #2f6f98;
+  --globe-land: #d7c7a1;
+  --globe-land-stroke: #8d7a52;
+  --globe-graticule: rgba(16, 32, 51, 0.18);
   --bg: #eef2f6;
   --bg-elev: #ffffff;
   --bg-glass: rgba(255, 255, 255, 0.86);
@@ -22,6 +27,11 @@
 }
 
 .dark {
+  --globe-ocean-inner: #123a5c;
+  --globe-ocean-outer: #061422;
+  --globe-land: #2f5a4a;
+  --globe-land-stroke: #d4af37;
+  --globe-graticule: rgba(232, 238, 246, 0.16);
   --bg: #07111c;
   --bg-elev: #0e1b2d;
   --bg-glass: rgba(14, 27, 45, 0.78);
@@ -137,6 +147,44 @@ select {
 
 .drawer-enter {
   animation: drawer-in 0.28s ease both;
+}
+
+.modal-enter {
+  animation: modal-in 0.24s ease both;
+}
+
+@keyframes modal-in {
+  from {
+    transform: translateY(12px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.globe-stage {
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 58%),
+    var(--bg-soft);
+}
+
+.vessel-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vessel-pulse 1.8s ease-out infinite;
+}
+
+@keyframes vessel-pulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
 }
 
 @keyframes drawer-in {

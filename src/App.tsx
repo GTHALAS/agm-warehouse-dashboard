@@ -3,6 +3,7 @@ import { Charts } from './components/Charts'
 import { FilterBar } from './components/FilterBar'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { HubChartModal } from './components/HubChartModal'
 import { KpiCards } from './components/KpiCards'
 import { OrderDrawer } from './components/OrderDrawer'
 import { OrdersTable } from './components/OrdersTable'
@@ -52,6 +53,7 @@ export default function App() {
   const [sortKey, setSortKey] = useState<SortKey>('vessel')
   const [sortDir, setSortDir] = useState<SortDir>('asc')
   const [selected, setSelected] = useState<WarehouseOrder | null>(null)
+  const [hubChartOpen, setHubChartOpen] = useState(false)
 
   useEffect(() => {
     loadDashboardData()
@@ -63,11 +65,16 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelected(null)
+      if (event.key !== 'Escape') return
+      if (hubChartOpen) {
+        setHubChartOpen(false)
+        return
+      }
+      setSelected(null)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [hubChartOpen])
 
   const filtered = useMemo(() => {
     if (!data) return []
@@ -162,10 +169,12 @@ export default function App() {
       <VesselStrip vessels={data.vessels} selected={vessel} onSelect={setVessel} />
       <Charts
         orders={chartOrders}
+        fleet={data.fleet}
+        fleetFromFallback={data.fleetFromFallback}
         selectedHub={hub}
         selectedStatus={status}
-        onHubClick={(nextHub: HubName) => setHub((current) => (current === nextHub ? null : nextHub))}
         onStatusClick={(nextStatus) => setStatus((current) => (current === nextStatus ? 'All' : nextStatus))}
+        onOpenHubChart={() => setHubChartOpen(true)}
       />
       <FilterBar
         vessels={vessels}
@@ -216,6 +225,16 @@ export default function App() {
         onExport={() => downloadCsv('agm-warehouse-orders-filtered.csv', ordersToCsv(filtered))}
       />
       <OrderDrawer order={selected} onClose={() => setSelected(null)} />
+      <HubChartModal
+        open={hubChartOpen}
+        orders={chartOrders}
+        selectedHub={hub}
+        onHubClick={(nextHub: HubName) => {
+          setHub((current) => (current === nextHub ? null : nextHub))
+          setHubChartOpen(false)
+        }}
+        onClose={() => setHubChartOpen(false)}
+      />
     </div>
   )
 }
