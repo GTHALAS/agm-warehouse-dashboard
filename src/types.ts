@@ -32,8 +32,8 @@ export interface WarehouseOrder {
   po_ref: string
   supplier: string
   description: string
-  pcs: number
-  weight_kg: number
+  pcs: number | null
+  weight_kg: number | null
   dimensions: string
   value: string
   dg: string

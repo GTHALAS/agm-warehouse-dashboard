@@ -10,6 +10,7 @@ import { isAttentionFlag } from './components/statusStyles'
 import { VesselStrip } from './components/VesselStrip'
 import { useTheme } from './hooks/useTheme'
 import { downloadCsv, ordersToCsv } from './lib/csv'
+import { numericOrZero } from './lib/format'
 import { hubForWarehouse } from './lib/hubs'
 import { loadDashboardData } from './lib/loadData'
 import {
@@ -28,10 +29,12 @@ function uniqueSorted(values: string[]): string[] {
 function compareOrders(a: WarehouseOrder, b: WarehouseOrder, key: SortKey, dir: SortDir): number {
   const left = a[key]
   const right = b[key]
+  const leftNumber = typeof left === 'number' ? left : left === null ? Number.NEGATIVE_INFINITY : null
+  const rightNumber = typeof right === 'number' ? right : right === null ? Number.NEGATIVE_INFINITY : null
   const result =
-    typeof left === 'number' && typeof right === 'number'
-      ? left - right
-      : String(left).localeCompare(String(right), undefined, { numeric: true, sensitivity: 'base' })
+    leftNumber !== null && rightNumber !== null
+      ? leftNumber - rightNumber
+      : String(left ?? '').localeCompare(String(right ?? ''), undefined, { numeric: true, sensitivity: 'base' })
   return dir === 'asc' ? result : -result
 }
 
@@ -97,8 +100,8 @@ export default function App() {
     const active = filtered.filter((order) => order.status !== CLOSED_STATUS)
     return {
       activeOrders: active.length,
-      totalPackages: filtered.reduce((sum, order) => sum + order.pcs, 0),
-      totalWeight: filtered.reduce((sum, order) => sum + order.weight_kg, 0),
+      totalPackages: filtered.reduce((sum, order) => sum + numericOrZero(order.pcs), 0),
+      totalWeight: filtered.reduce((sum, order) => sum + numericOrZero(order.weight_kg), 0),
       activeWarehouses: new Set(active.map((order) => order.warehouse)).size,
       attentionFlags: filtered.filter((order) => isAttentionFlag(order.crosscheck_flag)).length,
     }

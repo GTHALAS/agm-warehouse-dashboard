@@ -7,11 +7,16 @@ export function displayValue(value: string | number | null | undefined): string 
   return trimmed.length > 0 ? trimmed : '—'
 }
 
-export function formatWeight(kg: number): string {
+export function formatWeight(kg: number | null | undefined): string {
+  if (kg === null || kg === undefined || !Number.isFinite(kg)) return '—'
   return kg.toLocaleString('en-GB', {
     minimumFractionDigits: kg % 1 === 0 ? 0 : 1,
     maximumFractionDigits: 2,
   })
+}
+
+export function numericOrZero(value: number | null | undefined): number {
+  return typeof value === 'number' && Number.isFinite(value) ? value : 0
 }
 
 export function formatCount(value: number): string {
@@ -31,8 +36,8 @@ export function poSummary(order: {
   supplier: string
   description: string
   warehouse: string
-  pcs: number
-  weight_kg: number
+  pcs: number | null
+  weight_kg: number | null
   status: string
   target_port: string
   source_mail: string
@@ -44,7 +49,7 @@ export function poSummary(order: {
     `Supplier: ${order.supplier}`,
     `Description: ${order.description}`,
     `Warehouse: ${order.warehouse}`,
-    `Packages: ${order.pcs} pcs / ${formatWeight(order.weight_kg)} kg`,
+    `Packages: ${displayValue(order.pcs)} pcs / ${formatWeight(order.weight_kg)} kg`,
     `Status: ${order.status}`,
     `Target port: ${displayValue(order.target_port)}`,
     `Source: ${order.source_mail}`,

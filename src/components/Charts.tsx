@@ -12,6 +12,7 @@ import {
   YAxis,
 } from 'recharts'
 import { HUBS, type HubName, type WarehouseOrder } from '../types'
+import { numericOrZero } from '../lib/format'
 import { hubForWarehouse } from '../lib/hubs'
 
 const STATUS_COLORS: Record<string, string> = {
@@ -42,7 +43,7 @@ export function Charts({
     return {
       hub,
       orders: hubOrders.length,
-      weight: Number(hubOrders.reduce((sum, order) => sum + order.weight_kg, 0).toFixed(2)),
+      weight: Number(hubOrders.reduce((sum, order) => sum + numericOrZero(order.weight_kg), 0).toFixed(2)),
     }
   })
 

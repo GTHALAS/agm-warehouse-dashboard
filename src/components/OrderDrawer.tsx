@@ -74,8 +74,8 @@ export function OrderDrawer({ order, onClose }: OrderDrawerProps) {
           <Field label="Forwarder" value={order.forwarder} />
           <Field label="Warehouse" value={order.warehouse} />
           <Field label="Description" value={order.description} />
-          <Field label="Packages" value={`${order.pcs} pcs`} />
-          <Field label="Weight" value={`${formatWeight(order.weight_kg)} kg`} />
+          <Field label="Packages" value={order.pcs === null ? '—' : `${order.pcs} pcs`} />
+          <Field label="Weight" value={order.weight_kg === null ? '—' : `${formatWeight(order.weight_kg)} kg`} />
           <Field label="Dimensions" value={displayValue(order.dimensions)} />
           <Field label="DG" value={displayValue(order.dg)} />
           <Field label="Received Date" value={displayValue(order.received_date)} />
