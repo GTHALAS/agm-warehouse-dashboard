@@ -2,12 +2,33 @@
   "metadata": {
     "title": "AGM Forwarding — Warehouse Orders Dashboard",
     "owner": "Giannis Thalassinos — Anthony Giavridis Maritime Inc.",
-    "last_updated": "2026-12-22 14:21 Athens (UTC+2)",
+    "last_updated": "2026-12-23 09:20 Athens (UTC+2)",
     "sources": [
-      { "name": "Kuehne+Nagel Combined StockReport C", "mail_id": "#6211472", "date": "21/12/2026 11:51 Athens" },
-      { "name": "Caesar Shipping Services (CSS) Stock On Hand", "mail_id": "#6212582", "date": "22/12/2026 02:40 Athens" },
-      { "name": "ONNAVIS Amsterdam/Schiphol Stock List", "mail_id": "#6209523", "date": "18/12/2026 14:18 Athens" },
-      { "name": "WinguMail Active Inbound & EXW Orders", "mail_id": "#6213305 / #6212319 / #6212046 / #6212176 / #6213760", "date": "22/12/2026 Athens" }
+      {
+        "name": "Kuehne+Nagel Combined StockReport C",
+        "mail_id": "#6211472",
+        "date": "21/12/2026 11:51 Athens"
+      },
+      {
+        "name": "Caesar Shipping Services (CSS) Stock On Hand",
+        "mail_id": "#6212582",
+        "date": "22/12/2026 02:40 Athens"
+      },
+      {
+        "name": "ONNAVIS Amsterdam/Schiphol Stock List",
+        "mail_id": "#6209523",
+        "date": "18/12/2026 14:18 Athens"
+      },
+      {
+        "name": "WinguMail Active Inbound & EXW Orders",
+        "mail_id": "#6213305 / #6212319 / #6212046 / #6212176 / #6213760",
+        "date": "22/12/2026 Athens"
+      },
+      {
+        "name": "WinguMail updates 22-23/12",
+        "mail_id": "#6214469 / #6214147 / #6214617",
+        "date": "22-23/12/2026 Athens"
+      }
     ],
     "kn_portal_crosscheck": {
       "url": "https://projectlogistics.kuehne-nagel.com/client/dashboard/index",
@@ -303,15 +324,15 @@
       "description": "Fresh water pump spares",
       "pcs": 1,
       "weight_kg": 8.36,
-      "dimensions": "",
+      "dimensions": "1 pkg, gross 8.77 kg",
       "value": "EUR 5,308.58",
       "dg": "No",
-      "status": "Inbound to Warehouse",
+      "status": "In Transit to Warehouse",
       "received_date": "",
       "target_port": "Antwerp (~16–21/01)",
-      "source_mail": "#6212319 (21/12 17:08)",
+      "source_mail": "#6214469 (22/12 18:35)",
       "crosscheck_flag": "Pending Receipt",
-      "notes": "Go-ahead sent to Alfa Laval for K+N Rotterdam warehouse delivery; awaiting dispatch/AWB."
+      "notes": "Alfa Laval dispatched order SP-GNR-048/26 to K+N Rotterdam (DFDS Warehousing, Wolgaweg 3-5): AWB 387228831466, 1 pkg, customs invoice 8983423 (#6214469, 22/12 18:35). Awaiting K+N receipt."
     },
     {
       "id": "antwerp-agent-046a",
@@ -552,6 +573,46 @@
       "source_mail": "#6212582 (22/12 02:40) & #6211472 (21/12 11:51)",
       "crosscheck_flag": "Matched K+N + CSS",
       "notes": "Cross-matched in both CSS Stock On Hand and K+N Combined StockReport C."
+    },
+    {
+      "id": "navtor-dhl-9483828480",
+      "vessel": "GANT NEREA",
+      "forwarder": "DHL Express (direct to agent ICC Navegacao, Aveiro)",
+      "warehouse": "Direct to agent, Aveiro, Portugal",
+      "po_ref": "NAVTOR nautical items [W_ID:25-10908]",
+      "supplier": "NAVTOR Nautic AB",
+      "description": "Nautical items (charts/publications)",
+      "pcs": null,
+      "weight_kg": null,
+      "dimensions": "",
+      "value": "",
+      "dg": "No",
+      "status": "Dispatched",
+      "received_date": "",
+      "target_port": "Aveiro (ETA 26/12)",
+      "source_mail": "#6214147 (22/12 14:57)",
+      "crosscheck_flag": "Awaiting delivery to agent",
+      "notes": "NAVTOR dispatched DHL Express waybill 9483828480 on 22/12 to ICC Navegacao Aveiro; agent arranges customs broker (#6214147)."
+    },
+    {
+      "id": "ep-yria-003",
+      "vessel": "GANT YRIA",
+      "forwarder": "Pending Forwarder Allocation",
+      "warehouse": "EXW Eastern Power (China)",
+      "po_ref": "SP-GYR-003/26 / SP26-4710",
+      "supplier": "Eastern Power (HK) Engineering",
+      "description": "Hoisting gear / relays (5 lines)",
+      "pcs": null,
+      "weight_kg": null,
+      "dimensions": "",
+      "value": "USD 1,423.00",
+      "dg": "No",
+      "status": "Order Confirmed (EXW)",
+      "received_date": "",
+      "target_port": "TBD",
+      "source_mail": "#6214617 (23/12 03:26)",
+      "crosscheck_flag": "Action Needed",
+      "notes": "Supplier acknowledged our PO 23/12 (#6214617); EXW-Incoterms 2010; delivery IN STOCK / 3 days. Forwarder and delivery port to be decided."
     }
   ]
 }
