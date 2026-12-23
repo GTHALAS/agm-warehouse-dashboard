@@ -17,7 +17,6 @@ import { loadDashboardData } from './lib/loadData'
 import {
   CLOSED_STATUS,
   type DashboardData,
-  type HubName,
   type SortDir,
   type SortKey,
   type WarehouseOrder,
@@ -127,7 +126,7 @@ export default function App() {
   if (error) {
     return (
       <main className="mx-auto flex min-h-screen max-w-3xl items-center px-4">
-        <div className="glass-card rounded-3xl p-8">
+        <div className="glass-card rounded-2xl p-8">
           <h1 className="text-2xl font-semibold">AGM Forwarding — Warehouse Orders</h1>
           <p className="mt-3 text-[var(--danger)]">{error}</p>
         </div>
@@ -138,7 +137,7 @@ export default function App() {
   if (!data) {
     return (
       <main className="mx-auto flex min-h-screen max-w-3xl items-center px-4">
-        <div className="glass-card rounded-3xl p-8">
+        <div className="glass-card rounded-2xl p-8">
           <p className="text-sm uppercase tracking-[0.16em] text-[var(--gold)]">Loading warehouse orders</p>
         </div>
       </main>
@@ -159,14 +158,14 @@ export default function App() {
   }
 
   return (
-    <div className="relative mx-auto flex min-h-screen max-w-[1440px] flex-col gap-4 px-4 py-5 md:px-6 md:py-7">
+    <div className="relative mx-auto flex min-h-screen w-full max-w-[1440px] min-w-0 flex-col gap-3 overflow-x-clip px-3 py-4 md:gap-4 md:px-6 md:py-6">
       <Header metadata={data.metadata} theme={theme} onToggleTheme={toggleTheme} />
       <KpiCards
         {...kpis}
         attentionActive={attentionOnly}
         onAttentionClick={() => setAttentionOnly((current) => !current)}
       />
-      <VesselStrip vessels={data.vessels} selected={vessel} onSelect={setVessel} />
+      <VesselStrip vessels={data.vessels} fleet={data.fleet} selected={vessel} onSelect={setVessel} />
       <Charts
         orders={chartOrders}
         fleet={data.fleet}
@@ -197,7 +196,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setHub(null)}
-              className="rounded-full border border-[var(--gold)] px-3 py-1 text-sm"
+              className="min-h-10 rounded-full border border-[var(--gold)] px-3 py-1 text-sm"
             >
               Hub: {hub} ×
             </button>
@@ -206,7 +205,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setAttentionOnly(false)}
-              className="rounded-full border border-[var(--gold)] px-3 py-1 text-sm"
+              className="min-h-10 rounded-full border border-[var(--gold)] px-3 py-1 text-sm"
             >
               Attention flags ×
             </button>
@@ -229,7 +228,7 @@ export default function App() {
         open={hubChartOpen}
         orders={chartOrders}
         selectedHub={hub}
-        onHubClick={(nextHub: HubName) => {
+        onHubClick={(nextHub: string) => {
           setHub((current) => (current === nextHub ? null : nextHub))
           setHubChartOpen(false)
         }}
