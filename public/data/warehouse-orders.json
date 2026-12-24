@@ -2,7 +2,7 @@
   "metadata": {
     "title": "AGM Forwarding — Warehouse Orders Dashboard",
     "owner": "Giannis Thalassinos — Anthony Giavridis Maritime Inc.",
-    "last_updated": "2026-12-23 09:20 Athens (UTC+2)",
+    "last_updated": "2026-12-24 09:30 Athens (UTC+2)",
     "sources": [
       {
         "name": "Kuehne+Nagel Combined StockReport C",
@@ -28,6 +28,21 @@
         "name": "WinguMail updates 22-23/12",
         "mail_id": "#6214469 / #6214147 / #6214617",
         "date": "22-23/12/2026 Athens"
+      },
+      {
+        "name": "WinguMail updates 23-24/12",
+        "mail_id": "#6215316 / #6215609 / #6215834 / #6216129 / #6215074 / #6215079 / #6216386",
+        "date": "23-24/12/2026 Athens"
+      },
+      {
+        "name": "Kuehne+Nagel Combined StockReport C (unchanged vs #6211472 except report date)",
+        "mail_id": "#6215556",
+        "date": "23/12/2026 11:51 Athens"
+      },
+      {
+        "name": "CSS Stock On Hand (identical to #6212582)",
+        "mail_id": "#6216396",
+        "date": "24/12/2026 02:40 Athens"
       }
     ],
     "kn_portal_crosscheck": {
@@ -40,12 +55,12 @@
     {
       "name": "GANT NEREA",
       "imo": "9763693",
-      "route": "Aveiro (ETA 26/12 19:00 LT) → Vigo (30/12) → Liverpool (03/01) → Antwerp (12/01)"
+      "route": "Aveiro (ETA 26/12 19:00 LT) → Vigo (o/a 30/12) → Liverpool (~04–08/01) → Antwerp (~16–21/01)"
     },
     {
       "name": "GANT YRIA",
       "imo": "9723954",
-      "route": "Sailed Yangpu 21/12 → Bintulu, Malaysia (ETA 25/12 07:00 LT)"
+      "route": "Sailed Yangpu 21/12 → Bintulu, Malaysia (ETA 25/12 08:00 LT)"
     },
     {
       "name": "GANT FLAIR",
@@ -587,12 +602,12 @@
       "dimensions": "",
       "value": "",
       "dg": "No",
-      "status": "Dispatched",
+      "status": "Received by agent",
       "received_date": "",
-      "target_port": "Aveiro (ETA 26/12 19:00 LT)",
-      "source_mail": "#6214147 (22/12 14:57)",
-      "crosscheck_flag": "Awaiting delivery to agent",
-      "notes": "NAVTOR dispatched DHL Express waybill 9483828480 on 22/12 to ICC Navegacao Aveiro; agent arranges customs broker (#6214147)."
+      "target_port": "Aveiro (ETA 26/12)",
+      "source_mail": "#6214147 (22/12 14:57) / #6216129 (23/12 16:59)",
+      "crosscheck_flag": "At agent, not yet on board",
+      "notes": "NAVTOR dispatched DHL Express waybill 9483828480 on 22/12 to ICC Navegacao Aveiro (#6214147, 22/12 14:57). ICC Navegacao confirmed the parcel was received at their office (#6216129, 23/12 16:59); delivery on board EUR 85.00, payable by Master on board against receipt. Not yet confirmed on board."
     },
     {
       "id": "ep-yria-003",
@@ -613,6 +628,66 @@
       "source_mail": "#6214617 (23/12 03:26)",
       "crosscheck_flag": "Action Needed",
       "notes": "Supplier acknowledged our PO 23/12 (#6214617); EXW-Incoterms 2010; delivery IN STOCK / 3 days. Forwarder and delivery port to be decided."
+    },
+    {
+      "id": "antwerp-agent-046a-remaining",
+      "vessel": "GANT NEREA",
+      "forwarder": "Independent Port Agencies (DHL)",
+      "warehouse": "Antwerp, Belgium (Agent Office)",
+      "po_ref": "SP-GNR-046/26 / MCGSO 2411570 (DN 800869770, pos 0010/0035/0040)",
+      "supplier": "MacGregor",
+      "description": "Remaining items: 4x Washer, 4x Sealing band, 4x Locking band",
+      "pcs": 1,
+      "weight_kg": 0.66,
+      "dimensions": "0.186 x 0.171 x 0.102 m",
+      "value": "EUR 621.76",
+      "dg": "No",
+      "status": "Dispatched",
+      "received_date": "",
+      "target_port": "Antwerp (~16–21/01)",
+      "source_mail": "#6215316 (23/12 10:36)",
+      "crosscheck_flag": "Awaiting delivery to agent",
+      "notes": "Separate from the wiper-motors shipment (DHL AWB 9769125704). MacGregor DHL shipping notification #6215316 (23/12 10:36): DHL AWB 6958285025, DN 800869770, ETD Venray 23/12/2026, DAP Destination, 1 carton 0.66 kg, to Independent Port Agencies bvba, Antwerp. No later delivery confirmation found."
+    },
+    {
+      "id": "ms-nerea-050",
+      "vessel": "GANT NEREA",
+      "forwarder": "Pending Forwarder Allocation",
+      "warehouse": "Ready for collection, Piraeus, Greece (Marine Support)",
+      "po_ref": "SP-GNR-050/26 (YREF 261221-22C)",
+      "supplier": "Marine Support",
+      "description": "Provision refrigerating system spares",
+      "pcs": 1,
+      "weight_kg": 5.4,
+      "dimensions": "320 x 260 x 230 mm",
+      "value": "EUR 426.96",
+      "dg": "No",
+      "status": "Ready for collection",
+      "received_date": "2026-12-23",
+      "target_port": "TBD",
+      "source_mail": "#6215609 (23/12 12:08)",
+      "crosscheck_flag": "Action Needed",
+      "notes": "Marine Support #6215609 (23/12 12:08): order ready for collection, 1 carton 320x260x230 mm, about 5.4 kg, pickup 11 Plataion Str, 18540 Piraeus (09:00-17:00). Order confirmed earlier at EUR 426.96. Forwarder and delivery port not yet decided."
+    },
+    {
+      "id": "senda-nerea-051",
+      "vessel": "GANT NEREA",
+      "forwarder": "Pending Forwarder Allocation",
+      "warehouse": "EXW Shanghai, China (Senda)",
+      "po_ref": "SP-GNR-051/26 / 26035235",
+      "supplier": "Senda Trading International Ltd.",
+      "description": "M/E spares, 6 lines (spindle guides, sealing rings, non-return valves, spring guides)",
+      "pcs": 54,
+      "weight_kg": null,
+      "dimensions": "",
+      "value": "USD 6,842.80",
+      "dg": "No",
+      "status": "Order Confirmed (EXW)",
+      "received_date": "",
+      "target_port": "TBD",
+      "source_mail": "#6215834 (23/12 13:54)",
+      "crosscheck_flag": "Awaiting readiness",
+      "notes": "Senda sales confirmation 26035235 (#6215834, 23/12 13:54): all 6 lines In Stock, USD 6,842.80, EX-WORK Shanghai, packing & handling extra. Senda will revert with packing details upon readiness. Not yet declared ready for collection."
     }
   ]
 }
