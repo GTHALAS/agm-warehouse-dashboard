@@ -2,7 +2,7 @@
   "metadata": {
     "title": "AGM Forwarding — Warehouse Orders Dashboard",
     "owner": "Giannis Thalassinos — Anthony Giavridis Maritime Inc.",
-    "last_updated": "2026-12-24 09:30 Athens (UTC+2)",
+    "last_updated": "2026-12-25 09:38 Athens (UTC+2)",
     "sources": [
       {
         "name": "Kuehne+Nagel Combined StockReport C",
@@ -43,6 +43,11 @@
         "name": "CSS Stock On Hand (identical to #6212582)",
         "mail_id": "#6216396",
         "date": "24/12/2026 02:40 Athens"
+      },
+      {
+        "name": "GANT YRIA arrival report, berthed Bintulu 25/12/2026 11:22 LT",
+        "mail_id": "#6218267",
+        "date": "25/12/2026 07:38 Athens"
       }
     ],
     "kn_portal_crosscheck": {
@@ -60,7 +65,7 @@
     {
       "name": "GANT YRIA",
       "imo": "9723954",
-      "route": "Sailed Yangpu 21/12 → Bintulu, Malaysia (ETA 25/12 08:00 LT)"
+      "route": "Sailed Yangpu 21/12 → Berthed Bintulu, Malaysia 25/12/2026 11:22 LT (arrival report #6218267, 25/12 07:38); discharging commenced 13:05 LT; ETS TBC"
     },
     {
       "name": "GANT FLAIR",
