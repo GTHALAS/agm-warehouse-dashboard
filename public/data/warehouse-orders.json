@@ -2,7 +2,7 @@
   "metadata": {
     "title": "AGM Forwarding — Warehouse Orders Dashboard",
     "owner": "Giannis Thalassinos — Anthony Giavridis Maritime Inc.",
-    "last_updated": "2026-12-25 09:38 Athens (UTC+2)",
+    "last_updated": "2026-12-28 09:26 Athens (UTC+2)",
     "sources": [
       {
         "name": "Kuehne+Nagel Combined StockReport C",
@@ -48,6 +48,11 @@
         "name": "GANT YRIA arrival report, berthed Bintulu 25/12/2026 11:22 LT",
         "mail_id": "#6218267",
         "date": "25/12/2026 07:38 Athens"
+      },
+      {
+        "name": "Itinerary updates 26-28/12: GANT NEREA anchored Aveiro, berthing expected 30/12, Vigo ETA 03/01/2027 AM; GANT YRIA still at Bintulu, ETS 01/01/2027 PM, next Alcoy",
+        "mail_id": "#6218843 / #6218859 / #6218768 / #6218912 / #6218946 / #6218911 / #6219024 / #6219026 / #6219058",
+        "date": "26-28/12/2026 Athens"
       }
     ],
     "kn_portal_crosscheck": {
@@ -60,12 +65,12 @@
     {
       "name": "GANT NEREA",
       "imo": "9763693",
-      "route": "Aveiro (ETA 26/12 19:00 LT) → Vigo (o/a 30/12) → Liverpool (~04–08/01) → Antwerp (~16–21/01)"
+      "route": "Arrived and anchored Aveiro, Portugal 26/12/2026 17:30 LT (NOR retender #6218843, 26/12 19:58; arrival/anchoring report #6218859, 26/12 21:17); still at Aveiro anchorage 27/12 12:00 LT (#6218946, 27/12 14:36); berthing expected 30/12/2026 afternoon, POB 30/12 14:30 LT to be confirmed (ICC #6218768, 26/12 12:44; Master #6218912, 27/12 09:38) → Vigo (ETA 03/01/2027 AM, #6218911, 27/12 09:36) → Liverpool (~04–08/01) → Antwerp (~16–21/01)"
     },
     {
       "name": "GANT YRIA",
       "imo": "9723954",
-      "route": "Sailed Yangpu 21/12 → Berthed Bintulu, Malaysia 25/12/2026 11:22 LT (arrival report #6218267, 25/12 07:38); discharging commenced 13:05 LT; ETS TBC"
+      "route": "Berthed Bintulu, Malaysia 25/12/2026 11:22 LT (arrival report #6218267, 25/12 07:38); still discharging at Bintulu 28/12 (port report #6219024, 28/12 03:52); ETS Bintulu 01/01/2027 PM (#6219024, 28/12 03:52; #6219026, 28/12 03:53) → Alcoy, Philippines (tentative ETA o/a 04–05/01/2027, #6219026, 28/12 03:53) → Bohol / Garcia Hernandez → Taichung → Kaohsiung (CSE sailing instruction quoted in #6219058, 28/12 05:18)"
     },
     {
       "name": "GANT FLAIR",
@@ -343,16 +348,16 @@
       "supplier": "Alfa Laval",
       "description": "Fresh water pump spares",
       "pcs": 1,
-      "weight_kg": 8.36,
+      "weight_kg": 8.77,
       "dimensions": "1 pkg, gross 8.77 kg",
       "value": "EUR 5,308.58",
       "dg": "No",
-      "status": "In Transit to Warehouse",
-      "received_date": "",
+      "status": "In Warehouse",
+      "received_date": "2026-12-23",
       "target_port": "Antwerp (~16–21/01)",
-      "source_mail": "#6214469 (22/12 18:35)",
-      "crosscheck_flag": "Pending Receipt",
-      "notes": "Alfa Laval dispatched order SP-GNR-048/26 to K+N Rotterdam (DFDS Warehousing, Wolgaweg 3-5): AWB 387228831466, 1 pkg, customs invoice 8983423 (#6214469, 22/12 18:35). Awaiting K+N receipt."
+      "source_mail": "#6218491 (25/12 11:51)",
+      "crosscheck_flag": "OK",
+      "notes": "Confirmed received at K+N Rotterdam warehouse on 23/12/2026 12:00 (1 pc, 8.77 kg, DGR: NO) per K+N Combined StockReport C (#6218491, 25/12 11:51). Target: Antwerp (~18/01/2027)."
     },
     {
       "id": "antwerp-agent-046a",
@@ -609,10 +614,10 @@
       "dg": "No",
       "status": "Received by agent",
       "received_date": "",
-      "target_port": "Aveiro (ETA 26/12)",
+      "target_port": "Aveiro (vessel anchored 26/12 17:30 LT; berthing expected 30/12 afternoon)",
       "source_mail": "#6214147 (22/12 14:57) / #6216129 (23/12 16:59)",
       "crosscheck_flag": "At agent, not yet on board",
-      "notes": "NAVTOR dispatched DHL Express waybill 9483828480 on 22/12 to ICC Navegacao Aveiro (#6214147, 22/12 14:57). ICC Navegacao confirmed the parcel was received at their office (#6216129, 23/12 16:59); delivery on board EUR 85.00, payable by Master on board against receipt. Not yet confirmed on board."
+      "notes": "NAVTOR dispatched DHL Express waybill 9483828480 on 22/12 to ICC Navegacao Aveiro (#6214147, 22/12 14:57). ICC Navegacao confirmed the parcel was received at their office (#6216129, 23/12 16:59); delivery on board EUR 85.00, payable by Master on board against receipt. Not yet confirmed on board. Vessel arrived and anchored at Aveiro 26/12/2026 17:30 LT (#6218843, 26/12 19:58); still at anchorage 27/12 12:00 LT (#6218946, 27/12 14:36); berthing expected 30/12/2026 afternoon (#6218768, 26/12 12:44). No mail found confirming delivery on board."
     },
     {
       "id": "ep-yria-003",
@@ -694,5 +699,6 @@
       "crosscheck_flag": "Awaiting readiness",
       "notes": "Senda sales confirmation 26035235 (#6215834, 23/12 13:54): all 6 lines In Stock, USD 6,842.80, EX-WORK Shanghai, packing & handling extra. Senda will revert with packing details upon readiness. Not yet declared ready for collection."
     }
-  ]
+  ],
+  "last_updated": "2026-12-28 09:26 Athens (UTC+2)"
 }
