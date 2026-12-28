@@ -16,10 +16,10 @@
       "courseDeg": 23,
       "speedKn": 11.13,
       "distToGoNm": 933,
-      "status": "Underway",
+      "status": "At anchor",
       "nextPort": "Aveiro, Portugal",
       "nextPortCoords": [40.6405, -8.6538],
-      "eta": "26 Dec 2026 19:00 LT",
+      "eta": "Anchored Aveiro, Portugal 26 Dec 2026 17:30 LT; berthing 30 Dec PM (POB 14:30 TBC)",
       "weather": {
         "waveHeightM": 2.3,
         "windKn": 19.9,
@@ -52,7 +52,7 @@
       "status": "Berthed",
       "nextPort": "Bintulu, Malaysia",
       "nextPortCoords": [3.1667, 113.0333],
-      "eta": "Berthed 25 Dec 2026 11:22 LT",
+      "eta": "Discharging Bintulu, Malaysia; ETS 01 Jan 2027 PM; next Alcoy, Philippines ETA 04-05 Jan",
       "weather": {
         "waveHeightM": 2.4,
         "windKn": 18.7,
