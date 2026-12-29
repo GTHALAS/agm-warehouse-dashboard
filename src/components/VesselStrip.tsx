@@ -17,10 +17,9 @@ function itineraryStops(vessel: VesselItinerary, fleetVessel: FleetVessel | unde
     ? fleetVessel.upcomingPorts
     : [{ name: fleetVessel.nextPort, eta: fleetVessel.eta, lat: 0, lng: 0 }]
 
-  const stops = ports.map((port, index) => {
+  const stops = ports.map((port) => {
     const name = port.name.split(',')[0]
-    const eta = index === 0 ? formatFleetEta(fleetVessel.eta, true) : formatFleetEta(port.eta)
-    return `${name} · ${eta}`
+    return `${name} · ${formatFleetEta(port.eta)}`
   })
 
   if (vessel.name === 'GANT YRIA') {
