@@ -2,7 +2,7 @@
   "metadata": {
     "title": "AGM Forwarding — Warehouse Orders Dashboard",
     "owner": "Giannis Thalassinos — Anthony Giavridis Maritime Inc.",
-    "last_updated": "2026-12-28 09:26 Athens (UTC+2)",
+    "last_updated": "2026-12-29 09:22 Athens (UTC+2)",
     "sources": [
       {
         "name": "Kuehne+Nagel Combined StockReport C",
@@ -53,6 +53,26 @@
         "name": "Itinerary updates 26-28/12: GANT NEREA anchored Aveiro, berthing expected 30/12, Vigo ETA 03/01/2027 AM; GANT YRIA still at Bintulu, ETS 01/01/2027 PM, next Alcoy",
         "mail_id": "#6218843 / #6218859 / #6218768 / #6218912 / #6218946 / #6218911 / #6219024 / #6219026 / #6219058",
         "date": "26-28/12/2026 Athens"
+      },
+      {
+        "name": "Eastern Power SP-GYR-003/26 ready EXW, requests delivery address, 29x29x18 cm / 3.5 kg",
+        "mail_id": "#6219365",
+        "date": "28/12/2026 09:29 Athens"
+      },
+      {
+        "name": "Kuehne+Nagel Combined StockReport C 28/12 (stock unchanged vs 25/12 #6218491; report date only)",
+        "mail_id": "#6219905",
+        "date": "28/12/2026 11:51 Athens"
+      },
+      {
+        "name": "CSS Stock On Hand 29/12 (identical stock to #6216396)",
+        "mail_id": "#6220626",
+        "date": "29/12/2026 02:40 Athens"
+      },
+      {
+        "name": "GANT NEREA Aveiro tentative berthing updated: POB 30/12 08:00, ETB 30/12 09:30; still at anchorage 28/12 12:00 LT",
+        "mail_id": "#6220235 / #6220285 / #6219383",
+        "date": "28/12/2026 Athens"
       }
     ],
     "kn_portal_crosscheck": {
@@ -65,7 +85,7 @@
     {
       "name": "GANT NEREA",
       "imo": "9763693",
-      "route": "Arrived and anchored Aveiro, Portugal 26/12/2026 17:30 LT (NOR retender #6218843, 26/12 19:58; arrival/anchoring report #6218859, 26/12 21:17); still at Aveiro anchorage 27/12 12:00 LT (#6218946, 27/12 14:36); berthing expected 30/12/2026 afternoon, POB 30/12 14:30 LT to be confirmed (ICC #6218768, 26/12 12:44; Master #6218912, 27/12 09:38) → Vigo (ETA 03/01/2027 AM, #6218911, 27/12 09:36) → Liverpool (~04–08/01) → Antwerp (~16–21/01)"
+      "route": "Arrived and anchored Aveiro, Portugal 26/12/2026 17:30 LT (NOR retender #6218843, 26/12 19:58; arrival/anchoring report #6218859, 26/12 21:17); still at Aveiro anchorage 28/12 12:00 LT (#6220285, 28/12 14:34); tentative berthing POB 30/12/2026 08:00, ETB 30/12/2026 09:30, subject to sailing of MV BOLTEN PANORAMA (ICC #6220235, 28/12 14:08; earlier expectation was berthing 30/12 afternoon) → Vigo (ETA 03/01/2027 AM, #6218911, 27/12 09:36; confirmed #6219383, 28/12 09:37) → Liverpool (~04–08/01) → Antwerp (~16–21/01)"
     },
     {
       "name": "GANT YRIA",
@@ -614,10 +634,10 @@
       "dg": "No",
       "status": "Received by agent",
       "received_date": "",
-      "target_port": "Aveiro (vessel anchored 26/12 17:30 LT; berthing expected 30/12 afternoon)",
+      "target_port": "Aveiro (vessel anchored; tentative POB 30/12 08:00, ETB 30/12 09:30)",
       "source_mail": "#6214147 (22/12 14:57) / #6216129 (23/12 16:59)",
       "crosscheck_flag": "At agent, not yet on board",
-      "notes": "NAVTOR dispatched DHL Express waybill 9483828480 on 22/12 to ICC Navegacao Aveiro (#6214147, 22/12 14:57). ICC Navegacao confirmed the parcel was received at their office (#6216129, 23/12 16:59); delivery on board EUR 85.00, payable by Master on board against receipt. Not yet confirmed on board. Vessel arrived and anchored at Aveiro 26/12/2026 17:30 LT (#6218843, 26/12 19:58); still at anchorage 27/12 12:00 LT (#6218946, 27/12 14:36); berthing expected 30/12/2026 afternoon (#6218768, 26/12 12:44). No mail found confirming delivery on board."
+      "notes": "NAVTOR dispatched DHL Express waybill 9483828480 on 22/12 to ICC Navegacao Aveiro (#6214147, 22/12 14:57). ICC Navegacao confirmed the parcel was received at their office (#6216129, 23/12 16:59); delivery on board EUR 85.00, payable by Master on board against receipt. Not yet confirmed on board. Vessel arrived and anchored at Aveiro 26/12/2026 17:30 LT (#6218843, 26/12 19:58); still at anchorage 27/12 12:00 LT (#6218946, 27/12 14:36); berthing expected 30/12/2026 afternoon (#6218768, 26/12 12:44). No mail found confirming delivery on board. ICC Aveiro #6220235 (28/12 14:08) gave tentative POB 30/12/2026 08:00 and ETB 30/12/2026 09:30, subject to sailing of MV BOLTEN PANORAMA. Master #6220285 (28/12 14:34) reported the vessel still at Aveiro anchorage at 28/12 12:00 LT. Still not confirmed on board."
     },
     {
       "id": "ep-yria-003",
@@ -628,16 +648,16 @@
       "supplier": "Eastern Power (HK) Engineering",
       "description": "Hoisting gear / relays (5 lines)",
       "pcs": null,
-      "weight_kg": null,
-      "dimensions": "",
+      "weight_kg": 3.5,
+      "dimensions": "29 x 29 x 18 cm",
       "value": "USD 1,423.00",
       "dg": "No",
-      "status": "Order Confirmed (EXW)",
+      "status": "Ready EXW",
       "received_date": "",
       "target_port": "TBD",
-      "source_mail": "#6214617 (23/12 03:26)",
+      "source_mail": "#6214617 (23/12 03:26) / #6219365 (28/12 09:29)",
       "crosscheck_flag": "Action Needed",
-      "notes": "Supplier acknowledged our PO 23/12 (#6214617); EXW-Incoterms 2010; delivery IN STOCK / 3 days. Forwarder and delivery port to be decided."
+      "notes": "Supplier acknowledged our PO 23/12 (#6214617, 23/12 03:26); EXW Incoterms 2010. Eastern Power #6219365 (28/12 09:29): Your order is ready. Please provide your delivery address. D&W 29*29*18 cm, 3.5 kg. No later reply found giving a delivery address. Forwarder and delivery port still to be decided."
     },
     {
       "id": "antwerp-agent-046a-remaining",
@@ -700,5 +720,5 @@
       "notes": "Senda sales confirmation 26035235 (#6215834, 23/12 13:54): all 6 lines In Stock, USD 6,842.80, EX-WORK Shanghai, packing & handling extra. Senda will revert with packing details upon readiness. Not yet declared ready for collection."
     }
   ],
-  "last_updated": "2026-12-28 09:26 Athens (UTC+2)"
+  "last_updated": "2026-12-29 09:22 Athens (UTC+2)"
 }

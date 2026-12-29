@@ -19,7 +19,7 @@
       "status": "At anchor",
       "nextPort": "Aveiro, Portugal",
       "nextPortCoords": [40.6405, -8.6538],
-      "eta": "Anchored Aveiro, Portugal 26 Dec 2026 17:30 LT; berthing 30 Dec PM (POB 14:30 TBC)",
+      "eta": "At anchor Aveiro, Portugal since 26 Dec 2026 17:30 LT; tentative POB Aveiro 30 Dec 2026 08:00 LT, ETB 30 Dec 2026 09:30 LT (subject to sailing of MV BOLTEN PANORAMA); ETS Aveiro 03 Jan 2027",
       "weather": {
         "waveHeightM": 2.3,
         "windKn": 19.9,
@@ -28,10 +28,10 @@
         "seaTempC": 20.4
       },
       "upcomingPorts": [
-        { "name": "Aveiro, Portugal", "lat": 40.6405, "lng": -8.6538, "eta": "26 Dec" },
-        { "name": "Vigo, Spain", "lat": 42.2406, "lng": -8.7207, "eta": "30 Dec" },
-        { "name": "Liverpool, UK", "lat": 53.4084, "lng": -2.9916, "eta": "03 Jan" },
-        { "name": "Antwerp, Belgium", "lat": 51.2194, "lng": 4.4025, "eta": "12 Jan" }
+        { "name": "Aveiro, Portugal", "lat": 40.6405, "lng": -8.6538, "eta": "30/12 (berth)" },
+        { "name": "Vigo, Spain", "lat": 42.2406, "lng": -8.7207, "eta": "03 Jan" },
+        { "name": "Liverpool, UK", "lat": 53.4084, "lng": -2.9916, "eta": "08 Jan" },
+        { "name": "Antwerp, Belgium", "lat": 51.2194, "lng": 4.4025, "eta": "15 Jan" }
       ]
     },
     {
@@ -49,10 +49,10 @@
       "courseDeg": 174,
       "speedKn": 11.0,
       "distToGoNm": null,
-      "status": "Berthed",
+      "status": "Discharging",
       "nextPort": "Bintulu, Malaysia",
       "nextPortCoords": [3.1667, 113.0333],
-      "eta": "Discharging Bintulu, Malaysia; ETS 01 Jan 2027 PM; next Alcoy, Philippines ETA 04-05 Jan",
+      "eta": "Discharging Bintulu, Malaysia; ETS 01 Jan 2027 PM; next Alcoy, Philippines ETA 04-05 Jan 2027",
       "weather": {
         "waveHeightM": 2.4,
         "windKn": 18.7,
@@ -61,7 +61,8 @@
         "seaTempC": 29.1
       },
       "upcomingPorts": [
-        { "name": "Bintulu, Malaysia", "lat": 3.1667, "lng": 113.0333, "eta": "25 Dec" }
+        { "name": "Bintulu ETS, Malaysia", "lat": 3.1667, "lng": 113.0333, "eta": "01 Jan" },
+        { "name": "Alcoy, Philippines", "lat": 9.6833, "lng": 123.5000, "eta": "04 Jan" }
       ]
     }
   ]
